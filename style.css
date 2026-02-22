@@ -1,0 +1,327 @@
+
+        /* Custom transitions for smoother dropdowns */
+        .group:hover .group-hover\:block {
+            display: block;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    /* ----------------------------------------------------------------------------------------- */
+
+     /* <!-- crousel of university --> */
+
+    
+        /* Step Logic: 
+       Logos white area (right) se start honge aur blue window mein aakar pause lenge.
+       Humne 4 logos liye hain, isliye 25% ke steps banaye hain.
+    */
+        @keyframes move-white-to-blue {
+
+            0%,
+            18% {
+                transform: translateX(120%);
+            }
+
+            /* Logo 1 white area mein wait kar raha hai */
+            25%,
+            43% {
+                transform: translateX(0%);
+            }
+
+            /* Logo 1 blue box ke andar pause */
+            50%,
+            68% {
+                transform: translateX(-100%);
+            }
+
+            /* Logo 2 blue box mein */
+            75%,
+            93% {
+                transform: translateX(-200%);
+            }
+
+            /* Logo 3 blue box mein */
+            100% {
+                transform: translateX(-300%);
+            }
+
+            /* Loop reset */
+        }
+
+        .slider-rail {
+            display: flex;
+            width: 100%;
+            animation: move-white-to-blue 16s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .slider-item {
+            min-width: 100%;
+            /* Blue window ki width */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Screenshot jaisa shadow aur rounded corners ke liye custom class */
+        .award-card-shadow {
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+        }
+   
+                        
+                    /* Gallery Image card section css  */
+
+
+  .facility-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;           /* ← rounded corners */
+    background: #0a2a5a;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    transition: all 0.4s ease;
+    aspect-ratio: 4 / 3;           /* normal cards */
+    cursor: pointer;
+  }
+
+  .facility-card.tall {
+    aspect-ratio: 4 / 5;           /* taller cards */
+  }
+
+  .facility-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: all 0.55s ease;
+    will-change: transform, filter;
+  }
+
+  .facility-card .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.15) 60%, transparent 100%);
+    opacity: 0.85;
+    transition: all 0.5s ease;
+  }
+
+  .facility-card h4 {
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+    z-index: 3;
+    transition: all 0.4s ease;
+  }
+
+  /* Hover effect */
+  .facility-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 50px rgba(0, 31, 63, 0.5);
+  }
+
+  .facility-card:hover img {
+    transform: scale(1.12);
+    filter: brightness(1.15) contrast(1.05);
+  }
+
+  .facility-card:hover .overlay {
+    opacity: 0.65;
+    background: linear-gradient(to top, rgba(255, 87, 34, 0.35) 0%, rgba(0,0,0,0.4) 70%, transparent 100%);
+  }
+
+  .facility-card:hover h4 {
+    transform: translateY(-8px);
+  }
+
+  /* Bloom / glow on scroll */
+  .bloom-target {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .bloom-target.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .bloom-target.visible::after {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 140, 0, 0.12) 0%, transparent 60%);
+    opacity: 0;
+    animation: bloom-glow 5s ease-in-out infinite alternate;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  @keyframes bloom-glow {
+    0%   { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 0.7; transform: scale(1.15); }
+  }
+
+  /* Optional: stronger bloom for heading */
+  .bloom-target:has(h2) {
+    animation-delay: 0.2s;
+  }
+
+  .bloom-target:has(h2).visible::after {
+    animation: bloom-glow-heading 7s ease-in-out infinite alternate;
+  }
+
+  @keyframes bloom-glow-heading {
+    0%   { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 0.45; transform: scale(1.3); }
+  }
+
+
+  /* Gallery horizotal section  */
+
+        /* Full Width Logic */
+        .eventSwiper {
+            padding-top: 30px;
+            padding-bottom: 50px;
+        }
+
+        .swiper-slide {
+            width: 700px;
+            /* PC desktop image size */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: 600ms ease-in-out;
+            margin: 0 !important;
+        }
+
+        .slide-card {
+            width: 100%;
+            height: 450px;
+            border-radius: 3.5rem;
+            overflow: hidden;
+            border: 6px solid white;
+            transition: 600ms ease;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .event-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .event-title {
+            margin-top: 25px;
+            color: #002e5b;
+            font-weight: 800;
+            font-size: 1.5rem;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: 0.4s ease;
+        }
+
+        /* Active Slide - Bright & Center */
+        .swiper-slide-active {
+            z-index: 10;
+        }
+
+        .swiper-slide-active .slide-card {
+            border-color: #f15a24;
+            transform: scale(1.08);
+            box-shadow: 0 25px 50px rgba(241, 90, 36, 0.3);
+        }
+
+        .swiper-slide-active .event-title {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Side Slides (Layering) */
+        .swiper-slide:not(.swiper-slide-active) {
+            filter: brightness(0.5);
+        }
+
+        @media (max-width: 1024px) {
+            .swiper-slide {
+                width: 80%;
+            }
+
+            .slide-card {
+                height: 320px;
+                border-radius: 2.5rem;
+            }
+        }
+
+
+        /* Affilation Section  */
+
+        
+        /* Container and Section Setup */
+        .affiliations-section {
+            background-color: #ffffff;
+            padding: 80px 10%;
+            font-family: 'Arial', sans-serif;
+            /* Replace with your primary font */
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Typography */
+        .orange-title {
+            color: #E67E22;
+            /* Specific orange shade from the image */
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .blue-subtitle {
+            color: #1A365D;
+            /* Dark navy/blue shade */
+            font-size: 2.2rem;
+            line-height: 1.2;
+            margin: 0;
+        }
+
+        /* Logo Card Styling */
+        .logo-grid {
+            display: flex;
+            gap: 20px;
+        }
+
+        .logo-card {
+            background: #ffffff;
+            border-radius: 15px;
+            padding: 30px;
+            width: 200px;
+            height: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Soft shadow to match the image */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo-card img {
+            max-width: 100%;
+            height: auto;
+        }
+    
